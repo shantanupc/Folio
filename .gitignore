@@ -1,0 +1,17 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.folio/
+*.pdf
+*.faiss
+*.sqlite*
+*.db
+*.db-*
+.env*
+.streamlit/secrets.toml
+data/
+.cache/
+.langgraph_api/
+.langsmith/
+.ruff_cache/
+.coverage

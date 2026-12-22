@@ -1,0 +1,140 @@
+:root {
+  color-scheme:light;
+  --paper:#fff; --panel:#f7f8fb; --ink:#202331; --muted:#666d80;
+  --line:#e3e5ed; --tint:#f4f1ff; --accent:#6346ca; --good:#167659; --warn:#975516;
+}
+@media THEME_QUERY {
+:root {
+  color-scheme:dark;
+  --paper:#16171d; --panel:#1e2029; --ink:#f2f2fa; --muted:#a5abbd;
+  --line:#353845; --tint:#29253e; --accent:#baa8ff; --good:#67dbb1; --warn:#ffc886;
+}
+}
+.stApp, [data-testid="stHeader"], [data-testid="stBottom"] > div {
+  background:var(--paper); color:var(--ink);
+}
+.stApp {font-family:Inter, "Segoe UI", Arial, sans-serif}
+[data-testid="stMainBlockContainer"], [data-testid="stBottomBlockContainer"] {
+  max-width:900px; padding-inline:clamp(18px,4vw,54px);
+}
+[data-testid="stMainBlockContainer"] {padding-top:4rem}
+[data-testid="stSidebar"] {background:var(--panel); color:var(--ink); border-right:1px solid var(--line)}
+[data-testid="stSidebarUserContent"] {padding:0 1.35rem 2rem}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:12px}
+.brand,.bar,.status,.copy {display:flex; align-items:center; gap:10px}
+.brand {font-size:23px; font-weight:700; letter-spacing:-.7px; margin-bottom:12px}
+.brand img {width:35px}
+.label {font-size:11px; text-transform:uppercase; letter-spacing:1.4px; font-weight:650; margin-top:10px}
+.label,.bar span,.welcome p,.file small,.copy,[data-testid="stCaptionContainer"],[data-testid="stFileUploaderDropzoneInstructions"] * {color:var(--muted)!important}
+.bar,.status {justify-content:space-between; font-size:14px}
+.bar {font-weight:600; padding-bottom:15px; border-bottom:1px solid var(--line)}
+.bar span {font-weight:400; font-size:12px}
+.ready,.warning {font-size:12px;color:var(--good)}
+.warning {color:var(--warn)}
+.ready:before,.warning:before,.bar span:before {
+  content:""; display:inline-block; width:7px; height:7px; background:currentColor;
+  border-radius:50%; margin:0 7px 1px 0;
+}
+.bar span:before {background:var(--accent)}
+.file {display:grid; gap:4px; overflow-wrap:anywhere; font-size:14px; padding:12px;
+  border-radius:12px; background:var(--paper); border:1px solid var(--line)}
+.stApp hr {margin:12px 0 0; border-color:var(--line)}
+.stApp button,.stApp summary {transition:background .16s,border-color .16s; color:var(--ink)}
+.stApp button[kind=secondary],.stApp details,.stApp [data-testid="stButtonGroup"] button {
+  background:var(--paper); border:1px solid var(--line); border-radius:11px;
+}
+.stApp summary:hover,.stApp button[kind=secondary]:hover,.stApp [data-testid="stButtonGroup"] button:hover,
+.stApp [data-testid="stButtonGroup"] button[aria-pressed=true] {
+  color:var(--accent); border-color:var(--accent); background:var(--tint);
+}
+.stApp button[kind=primary],.stApp button[kind=primary]:disabled,.st-key-drop button[kind=secondary] {
+  background:#7054da; color:white; border:0; border-radius:11px; min-height:42px;
+}
+.stApp button[kind=primary]:hover,.st-key-drop button[kind=secondary]:hover {background:#5d40c5;color:white}
+.stApp [data-testid="stWidgetLabel"],.stApp [data-testid="stText"],.stApp summary {color:var(--ink)}
+.welcome {text-align:center; margin:clamp(16px,13vh,150px) auto 16px}
+.welcome img {width:60px;filter:drop-shadow(0 6px 9px #6346ca22)}
+.welcome h1 {font:650 clamp(24px,3vw,34px)/1.2 Inter,Arial,sans-serif; letter-spacing:-1.1px;
+  padding:22px 0 12px; color:var(--ink)}
+.welcome p {max-width:460px; margin:auto; font-size:16px; line-height:1.6}
+.st-key-drop,.st-key-prompts {max-width:640px;margin-inline:auto}
+.stApp [data-testid="stFileUploaderDropzone"] {
+  background:var(--paper);border:1px dashed var(--line);border-radius:15px;
+}
+.st-key-drop [data-testid="stFileUploaderDropzone"] {
+  min-height:186px; background:var(--panel); border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
+  flex-direction:column;justify-content:center;align-items:center;gap:12px;
+}
+.st-key-drop [data-testid="stFileUploaderDropzone"]:before {content:"Drag and drop PDFs here";font-weight:500}
+.st-key-drop button[kind=secondary] {padding-inline:22px}
+.stApp [data-testid="stFileUploaderDropzone"]:hover {border-color:var(--accent)}
+.st-key-upload [data-testid="stFileUploaderDropzone"] {justify-content:center;padding:6px}
+.st-key-upload [data-testid="stFileUploaderDropzoneInstructions"] {display:none}
+.st-key-upload button[kind=secondary] {border:0;color:var(--accent)}
+.st-key-prompts button[kind=secondary] {
+  min-height:68px;justify-content:flex-start;text-align:left;padding:14px;box-shadow:0 3px 10px #15162b06;
+}
+.st-key-prompts [data-testid=stIconMaterial] {color:var(--accent);margin-right:6px}
+.stApp [data-testid="stChatInput"] {
+  background:var(--paper); border:1px solid var(--line);box-shadow:0 4px 22px #15162b0d;border-radius:20px;
+}
+.stApp [data-testid="stChatInput"]:focus-within {border-color:var(--accent)}
+.stApp [data-testid="stChatInput"] textarea {color:var(--ink);-webkit-text-fill-color:var(--ink);background:transparent}
+.stApp textarea::placeholder {-webkit-text-fill-color:var(--muted)}
+.stApp [data-testid="stChatMessage"] {color:var(--ink);background:transparent;padding:16px 0}
+.stApp [data-testid="stChatMessage"]:has([aria-label*="user"]) {
+  background:var(--tint);padding:14px 18px;border-radius:18px; margin-left:auto;width:fit-content;max-width:90%;
+}
+.copy {padding:0;border:0; background:none;cursor:pointer;font:13px Arial,sans-serif}
+.copy:hover {color:var(--accent)!important}
+@media(max-width:700px),(max-height:680px) {
+  .welcome {margin-top:12px}
+  .welcome img {width:44px}
+  .st-key-prompts button[kind=secondary] {min-height:44px;padding:9px}
+  .st-key-drop [data-testid="stFileUploaderDropzone"] {min-height:150px}
+}
+.stApp .welcome h1 {margin:0}
+.stApp .welcome img {display:block;margin:auto}
+.stApp [data-testid="stChatMessage"] :is([data-testid="stMarkdownContainer"],[data-testid="stText"],[data-testid="stHtml"],p,strong,li,td,th),
+.stApp [data-testid="stSidebarCollapseButton"] span,
+.stApp [data-testid="stSidebarCollapsedControl"] span {color:var(--ink)!important}
+.stApp [data-testid="stChatInput"] div {background-color:transparent!important}
+.stApp [data-testid="stChatInputSubmitButton"] {color:white;background:#7054da}
+.stApp [data-testid="stChatInputSubmitButton"]:disabled {background:var(--panel);color:var(--muted)}
+.stApp [data-testid="stCaptionContainer"] p {color:var(--muted)}
+.st-key-upload [data-testid="stFileUploaderDropzone"] > span {width:100%}
+.st-key-upload button[kind=secondary] {width:100%}
+.stApp [data-testid=stButtonGroup] button[aria-pressed=true] * {color:var(--accent)!important}
+.stApp [data-testid="stText"] *, .stApp [data-testid="stHeader"] [data-testid="stIconMaterial"],
+.stApp [data-testid="stExpandSidebarButton"] *, .stApp [data-testid="stChatMessage"] pre:not(:has(code)) {
+  color:var(--ink)!important;
+}
+.stApp [data-testid="stChatMessage"] :is(td,th) {background:var(--panel);border-color:var(--line)}
+.stApp [data-testid="stChatMessage"] [data-testid="stExpanderDetails"] {background:var(--paper)}
+
+.stApp [role="tab"], .stApp [role="tab"] p {color:var(--muted)!important}
+.stApp [role="tab"][aria-selected="true"] p {color:var(--accent)!important}
+.stApp [role="tablist"] {gap:1.5rem}
+.stApp [data-testid="stTooltipIcon"] svg {color:var(--muted)}
+.bar {overflow-wrap:anywhere}
+.bar span {flex-shrink:0}
+.stApp [role="tabpanel"] [data-testid="stHorizontalBlock"] {flex-wrap:nowrap; gap:6px}
+.stApp a[href*="#folio_source_"] {
+  background:var(--tint);color:var(--accent);font-size:.85em;text-decoration:none;
+  font-weight:600;border-radius:5px;padding:2px 5px;white-space:nowrap;
+}
+.stApp a[href*="#folio_source_"]:hover {text-decoration:underline}
+.stApp [data-testid="stSidebar"] [data-testid="stCheckbox"] p {overflow-wrap:anywhere;color:var(--ink)}
+.stApp [data-testid="stSidebar"] [data-testid="stButton"] button p {font-size:14px}
+.stApp [data-testid="stSidebar"] [data-testid="stHorizontalBlock"] {gap:4px}
+.stApp [data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] {border-color:var(--line)}
+[data-testid="stDialog"] [role="dialog"] {background:var(--paper);color:var(--ink)}
+[data-testid="stDialog"] :is(h2, [data-testid="stText"] *, [data-testid="stWidgetLabel"] p) {color:var(--ink)}
+.stApp [data-testid="stExpander"] details > summary,
+.stApp [data-testid="stExpander"] details[open] > summary {
+  background:var(--panel)!important; color:var(--ink)!important;
+}
+.stApp [data-testid="stSelectbox"] :is([role="group"], [role="combobox"], button) {
+  background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line);
+}
+.stApp [data-testid="stSelectbox"] button svg {fill:var(--muted);color:var(--muted)}

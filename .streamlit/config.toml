@@ -1,0 +1,12 @@
+[theme]
+primaryColor = "#7054da"
+baseRadius = "large"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+address = "127.0.0.1"
